@@ -1,0 +1,600 @@
+html{
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+.background {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background-image: url('/city.JPEG'); /* Replace with your image */
+    background-size: cover; /* Ensures the image covers the whole area */
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+nav {
+    margin: 20px 0;
+    position: fixed;
+    background-color: rgb(0,0,0,0);
+    border-radius: 4px;
+    padding: 10px 15px;
+    top: 0px;  /* Position nav at the top */
+    right: 0;
+    z-index: 1;
+  }
+  
+  nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  
+  nav li {
+    background-color: rgba(251, 250, 250, 0.65);
+    min-width: fit-content;
+    border: 2px solid rgba(248, 248, 249, 0.5); /* Adds a rounded border */
+    border-radius: 15px; /* Makes the corners rounded */
+    padding: 5px; /* Adds some spacing inside the border */
+    box-shadow: 0 0 40px rgba(247, 247, 248, 0.4); /* Initial glow effect */
+    transition: box-shadow 0.3s ease-in-out;
+    font-family: 'Zen Dots';
+    font-size: 15.5px;
+  }
+  nav li:hover {
+    background-color: rgba(180, 218, 247, 0.4);
+    box-shadow: 0 0 15px rgba(173, 211, 252, 0.595), 0 0 30px rgba(173, 211, 252, 0.595);
+    border-color: rgba(145, 200, 252, 0.8); /* Change border color on hover */
+}
+  
+  nav a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #212529;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+  }
+  #hamburger-icon{
+    display: none;
+    font-size: 30px;
+    background: transparent;
+    border: transparent;
+  }
+  .background img{
+    position: absolute;
+    height: 100vh;
+    filter: drop-shadow(-40px 40px 50px rgba(0, 0, 0, 0.7)) ;
+    margin-left: 4%;
+    z-index: 1;
+}
+.background h1{
+    position: absolute;
+    top: 26%; /* Moves it 50px from the top */
+    left: 45%; /* Moves it 100px from the left */
+    font-size: 80px;
+    color: white;
+    font-family: "Zen Dots", sans-serif;
+
+}
+.background h2{
+    position: absolute;
+    top: 49%; /* Moves it 50px from the top */
+    left: 35%; /* Moves it 100px from the left */
+    font-size: 45px;
+    color: white;
+    font-family: "Zen Dots", sans-serif;
+    text-align: center;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+#info{
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: 
+        linear-gradient(to bottom, rgba(255, 0, 0, 0), rgb(3, 2, 33)), 
+        url('/city2.JPEG');
+    background-size: cover; /* Ensures the image covers the whole area */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#info h2{
+  position: absolute;
+  top: 7%; /* Moves it 50px from the top */
+  left: 48%; /* Moves it 100px from the left */
+  font-size: 80px;
+  color: white;
+  font-family: "Zen Dots", sans-serif;
+
+}
+#info p{
+  position: absolute;
+  top: 29%; /* Moves it 50px from the top */
+  left: 40%; /* Moves it 100px from the left */
+  font-size: 25px;
+  color: rgb(252, 252, 252);
+  font-family: "Zen Dots", sans-serif;
+  text-align: center;
+  width: 45%;
+  border: 2px solid  rgba(145, 200, 252, 0.8); /* Adds a rounded border */
+  border-radius: 15px; /* Makes the corners rounded */
+  padding: 25px; /* Adds some spacing inside the border */
+  box-shadow:  0 0px rgba(173, 211, 252, 0.595), 0 0 50px rgba(173, 211, 252, 0.595); 
+  
+}
+
+#info img{
+  position: absolute;
+  height: 100vh;
+  filter: drop-shadow(-40px 40px 50px rgba(0, 0, 0, 0.7)) ;
+  margin-left: 4%;
+
+}
+.generator{
+  width: 100vw;
+  position: relative;
+  background-color: rgb(241, 241, 246);
+  padding-top: 7%;
+  background-color: rgb(3, 2, 33);
+  margin: 0;
+}
+.generator h3{
+  position: relative;
+  font-family: "Zen Dots", sans-serif;
+  color: rgb(249, 249, 249);
+  font-size: 40px;
+  text-align: center;
+  margin-top: 0%;
+  width: 100%;
+  text-shadow: 0 0 10px rgba(173, 211, 252, 0.8),
+  0 0 20px rgba(173, 211, 252, 0.6),
+  0 0 30px rgba(173, 211, 252, 0.4),
+  0 0 40px rgba(173, 211, 252, 0.2);
+}
+.generator label{
+  display: block;
+  position: relative;
+  font-family:"Zen Dots", sans-serif;
+  color: rgb(173, 211, 252);
+  font-size: 30px;
+  
+}
+.box{
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #f3f3f3, rgba(202, 223, 246, 0.688));
+  box-shadow: 4px 4px 10px #aaa, -4px -4px 10px #ffffffec;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: "Zen Dots", sans-serif;
+  margin-bottom: 3%;
+}
+.purpose option{
+  font-family: "Zen Dots", sans-serif;
+  border: none;
+  border-radius: 5px;
+}
+form{
+  position:relative;
+  left: 2%;
+}
+.select_mul{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.genre-option {
+  width: 15%;
+  height: 20%;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  border: 3px solid transparent;
+  transition: 0.3s;
+  background: #302d42;
+}
+.genre-option input{
+  display: none;
+}
+.genre-option span{
+  font-size: 20px;
+  color: rgb(252, 252, 252);
+}
+.genre-option:hover {
+  border-color: rgba(145, 200, 252, 0.8);
+  box-shadow: 0 0px rgba(173, 211, 252, 0.8), 0 0 50px rgba(173, 211, 252, 0.8);
+}
+.genre-option input:checked + img {
+  filter: grayscale(100%);
+}
+.genre-option input:checked ~ span {
+  color:rgb(122, 188, 250);
+}
+.genre-option img {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+}
+.one-line {
+  margin-top: 3%;
+  display: flex;
+  gap: 37px;
+  margin-left: 35px;
+}
+.tempos{
+  display: flex;
+  gap: 5%;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 50px;
+}
+.tempos span{
+  font-family: "Zen Dots", sans-serif;
+  color:#f3f3f3;
+  font-size: 50px;
+  border: 3px transparent;
+  border-radius: 15px;
+  background: #302d42;
+  padding: 10px;
+}
+.tempos span:hover{
+  text-shadow: 0 0 10px rgba(173, 211, 252, 0.8),
+  0 0 20px rgba(173, 211, 252, 0.6),
+  0 0 30px rgba(173, 211, 252, 0.4),
+  0 0 40px rgba(173, 211, 252, 0.2);
+}
+.tempos input {
+  display: none;
+}
+.tempos input:checked ~ span {
+  color:rgb(145, 200, 252);
+  box-shadow: 0 0px rgba(173, 211, 252, 0.8), 0 0 50px rgba(173, 211, 252, 0.8);
+}
+.file {
+  border: 3px solid rgb(145, 200, 252);
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  text-align: center;
+  color: #f3f3f3;
+  font-family: "Zen Dots", sans-serif;
+  font-size: 20px;
+  width: 50%;
+  margin-bottom: 25px;
+  left: 23%;
+}
+.file:hover {
+  border-color: rgb(145, 200, 252);
+  background: #302d42;
+  box-shadow:0 0px rgba(173, 211, 252, 0.8), 0 0 50px rgba(173, 211, 252, 0.8);
+}
+input[type="file"] {
+  display: none;
+}
+#inspo {
+  display: flex;
+}
+input[type = 'submit']{
+  font-family: "Zen Dots", sans-serif;
+  font-size: 20px;
+  color: rgb(145, 200, 252);
+  background-color: transparent;
+  border: 2px solid rgb(145, 200, 252);
+  border-radius: 10px;
+  padding: 12px 30px;
+  cursor: pointer;
+}
+input[type = 'submit']:hover {
+  background-color: rgba(0, 255, 255, 0.1);
+  box-shadow:0 0px rgba(173, 211, 252, 0.8), 0 0 50px rgba(173, 211, 252, 0.8);
+}
+table {
+  border-collapse: collapse;
+  margin:0 auto;
+  border-top: 3px solid rgb(145, 200, 252);
+  width:90%;
+}
+th, td{
+  font-family: "Zen Dots", sans-serif;
+  color: rgb(145, 200, 252);
+  text-align: center;   /* centers text horizontally */
+  vertical-align: middle;
+}
+td{
+  border-top: 3px solid rgb(145, 200, 252);
+}
+
+#stars.tempos span{
+  background: transparent;
+  font-size: 30px;
+  height: 100%;
+}
+
+#stars.tempos input:checked ~ span{
+  box-shadow:0 0px rgba(173, 211, 252, 0.0), 0 0 50px rgba(173, 211, 252, 0.0);
+  text-shadow: 0 0 10px rgba(173, 211, 252, 0.8),
+  0 0 20px rgba(173, 211, 252, 0.6),
+  0 0 30px rgba(173, 211, 252, 0.4),
+  0 0 40px rgba(173, 211, 252, 0.2);
+}
+#classifier{
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: 
+      linear-gradient(to top, rgba(255, 0, 0, 0), rgb(3, 2, 33)), 
+      url('/city.JPEG');
+  background-size: cover; /* Ensures the image covers the whole area */
+  background-position: center;
+  background-repeat: no-repeat;
+}
+#classify{
+  display: flex;
+  flex-direction: column;
+  gap: 37px;
+
+}
+#classify span{
+  font-family: "Zen Dots", sans-serif;
+  color:#f3f3f3;
+  font-size: 25px;
+  border: 3px transparent;
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px;
+}
+#classify span:hover{
+  text-shadow: 0 0 10px rgba(173, 211, 252, 0.8),
+  0 0 20px rgba(173, 211, 252, 0.6),
+  0 0 30px rgba(173, 211, 252, 0.4),
+  0 0 40px rgba(173, 211, 252, 0.2);
+}
+#classify input {
+  display: none;
+}
+#classify input:checked ~ span {
+  color:rgb(145, 200, 252);
+  box-shadow: 0 0px rgba(173, 211, 252, 0.8), 0 0 50px rgba(173, 211, 252, 0.8);
+}
+.one-line{
+  gap: 9px;
+}
+.one-line p{
+  font-family: "Zen Dots", sans-serif;
+  color:rgb(145, 200, 252);
+  font-size: 25px;
+  padding: 5px;
+
+}
+#find-out{
+  position: relative;
+  background: rgba(0, 0, 0, 0.5);
+  left: 26%;
+}
+#file{
+  margin-top: 11vh;
+  width: 40%;
+}
+#output{
+  margin-left: 0;
+  
+}
+#output-box {
+  border: 2px solid rgb(145, 200, 252);
+  background-color: rgba(0, 0, 0, 0.5);
+  padding-left: 20px;
+  padding-bottom: 200px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  min-height: 100px;
+  text-align: center;
+}
+#contact {
+  background-color: #1f1c2e;
+  padding: 40px;
+  border-radius: 20px;
+  width: 80%;
+  max-width: 800px;
+  margin: 50px auto;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  font-family: "Zen Dots", sans-serif;
+  text-align: center;
+}
+
+#contact h2 {
+  font-size: 36px;
+  margin-bottom: 30px;
+  color: #91c8fc;
+}
+
+#contact a i {
+  color: #91c8fc;
+  text-decoration: none;
+  transition: 0.2s;
+  font-size: 30px;
+  margin-right: 20px;
+}
+
+#contact a:hover i{
+  color: #fff;
+  text-shadow: 0 0 5px #91c8fc;
+}
+
+footer {
+  background-color: #15121e;
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  font-family: "Zen Dots", sans-serif;
+  margin-top: 60px;
+  border-top: 1px solid #333;
+}
+.small-screen{
+  display: none;
+}
+#stars-small{
+  display: none;
+}
+
+@media (max-width: 820px){
+  nav{
+    display: none;
+  }
+  #hamburger-icon{
+    display: inline;
+  }
+  .background img{
+    height: 65vh;
+    bottom: 0;
+    margin-left: 0;
+  }
+  .background h1, #info h2{
+    top: 5%; /* Moves it 50px from the top */
+    left: 22%; /* Moves it 100px from the left */
+    font-size: 40px;
+    text-shadow: 0 0 10px rgba(140, 184, 233, 0.8),
+    0 0 30px rgba(151, 185, 221, 0.6),
+    0 0 30px rgba(142, 173, 206, 0.4),
+    0 0 40px rgba(142, 172, 204, 0.2);
+}
+
+  .background h2{
+      position: absolute;
+      top: 16%; /* Moves it 50px from the top */
+      left: 6%; /* Moves it 100px from the left */
+      font-size: 25px;
+      font-weight: 500;
+  }
+  #info img {
+    display: none;
+  }
+  #info p{
+    position: absolute;
+    top: 17%; /* Moves it 50px from the top */
+    left: 10%; /* Moves it 100px from the left */
+    font-size: 18px;
+    width: 85%;
+    padding: 15px; /* Adds some spacing inside the border */
+    
+  }
+  .generator h3{
+    font-size: 25px;
+    margin-top: 19px;
+    margin-bottom: 19px;
+  }
+  .generator label {
+    font-size: 20px;
+  }
+  .box{
+    width: 94%;
+    margin-right: 5%
+  }
+  .one-line{
+    gap: 9px;
+    margin-top: 10%;
+  }
+  .select_mul{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+    margin-right: 5%;
+  }
+  .genre-option {
+    width: 30%;
+    margin-bottom: 20px;;
+  }
+  .genre-option span{
+    font-size: 15px;
+  }
+  .tempos{
+    margin: 15px;
+    margin-bottom: 30px;
+  }
+  .tempos span{
+    font-size: 20px;
+    padding: 9px;
+  }
+  .file {
+    padding: 0;
+    font-size: 12px;
+    width: 80%;
+    height: 15vh;
+    margin: 10px;
+    left:6%;
+  }
+  input[type = 'submit']{
+    font-size:16px;
+    margin: 0 auto;
+  }
+  .big-screen {
+    display: none;
+  }
+  .small-screen{
+    display: flex;
+    margin-bottom: 105px;
+  }
+  #stars-small{
+    display: flex;
+  }
+  audio{
+    margin-top: 15px;
+  }
+  #classify{
+    gap: 10px;
+  }
+  #inline{
+    display: inline;
+  }
+  #inline p{
+    margin: 0px;
+    font-size: 14px;
+  }
+  #inline span{
+    font-size: 14px;
+    padding: 7px;
+  }
+  #file {
+    margin-top: 2vh;
+    width: 80%;
+    margin-left: 10%;
+  }
+  #output-box {
+    padding-left: 200px;
+    padding-bottom: 120px;
+
+  }
+  #contact {
+    padding: 20px;
+    width: 90%;
+  }
+  #contact h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  
+  #contact a i {
+    font-size: 25px;
+  }
+  footer {
+
+    font-size: 10px;
+  }
+}
