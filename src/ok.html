@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang = 'en'>
+    <head> 
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BAIngerX</title>
+        <link rel="stylesheet" href="styles.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Zen+Dots&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <script src="https://unpkg.com/vue@3"></script>
+
+
+    </head>
+        
+    
+    <body>
+        <div class = 'background' >
+            <h1> BAIngerX</h1>
+            <h2>Smart music recommendations <br> & vibe-based matching with AI.</h2>
+            <img src = 'bainger_cute.png' alt = 'bAInger' >
+            <button id="hamburger-icon">☰</button>
+            <nav>
+                <ul>
+                    <li><a href = '#'>Home</a></li>
+                    <li><a href = '#info'>About BAIngerX</a></li>
+                    <li><a href = '#generator'>BAIngerX recommender</a></li>
+                    <li><a href = '#classifier'>VibeMatch with BAIngerX</a></li>
+                    <li><a href = '#contact'>Contact us</a></li>
+                </ul>
+            </nav>
+        </div>
+            <section id = 'info'>
+                <img src = 'bainger_cute.png' alt = 'bAInger' >
+                <h2>About us</h2>
+                <p>BAIngerX is your ultimate AI-powered music tool, combining two powerful 
+                    features in one seamless experience: a smart recommender that generates 
+                    custom song suggestions based on your selected genre, mood, tempo, or purpose, 
+                    and a vibe matcher that analyzes uploaded images to suggest tracks matching the 
+                    visual aesthetic and emotion. Whether you're curating a playlist, discovering 
+                    hidden gems, or just vibing with art and sound, BAIngerX helps every mood become 
+                    a certified BAInger. </p>
+            </section>
+
+            <section id = 'generator' class = 'generator'>
+                <h3>BAInderX recommender</h3>
+                <form @submit.prevent="recommendSongs">
+                <section>
+                    <b><label for = 'purpose'> Select your goal:</label></b><br>
+                    <select class = 'box' id = 'purpose' name = 'purpose'>
+                        <option selected disabled hidden></option>
+                        <option>Gym</option>
+                        <option>Relax and meditation</option>
+                        <option>Background music</option>
+                        <option>Study</option>
+                        <option>Party</option>
+                        <option>Other</option>
+                </select>
+                </section>
+                <section>
+                    <b><label for = 'genre'> Genre:</label></b><br>
+                    <div class = 'select_mul'>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Hip hop">
+                            <img src="hiphop.jpg" alt="Hip Hop">
+                            <span>Hip hop</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Trap">
+                            <img src="trap.jpg" alt="Trap">
+                            <span>Trap</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Drill">
+                            <img src="drill.jpg" alt="Drill">
+                            <span>Drill</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="R&B">
+                            <img src="r_and_b.jpg" alt="R&B">
+                            <span>R&B</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Acoustic">
+                            <img src="acoustic.jpg" alt="Acoustic">
+                            <span>Acoustic</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Rock">
+                            <img src="rock.jpg" alt="Rock">
+                            <span>Rock</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Ambient">
+                            <img src="ambient.jpg" alt="Ambient">
+                            <span>Ambient</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Electronic">
+                            <img src="electronic.jpg" alt="Electronic">
+                            <span>Electronic</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Latin">
+                            <img src="latina.jpg" alt="Latin">
+                            <span>Latin</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Country">
+                            <img src="country.jpg" alt="Country">
+                            <span>Country</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Phonk">
+                            <img src="phonk.jpg" alt="Phonk">
+                            <span>Phonk</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Blues">
+                            <img src="blues.jpg" alt="Blues">
+                            <span>Blues</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Jazz">
+                            <img src="jazz.jpg" alt="Jazz">
+                            <span>Jazz</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="genre" value="Pop">
+                            <img src="pop.jpg" alt="Pop">
+                            <span>Pop</span>
+                        </label>
+                    </div>
+                </section>
+                <section>
+                <b><label for = 'tempos'> Tempo:</label></b><br>
+                <div class="tempos"> 
+                    <label>
+                      <input type="checkbox" name = 'tempo' value="Slow">
+                      <span>Slow</span>
+                    </label>
+                    <label>
+                      <input type="checkbox" name = 'tempo' value="Medium">
+                      <span>Medium</span>
+                    </label>
+                    <label>
+                      <input type="checkbox" name = 'tempo' value="Fast">
+                      <span>Fast</span>
+                    </label>
+                  </div>
+                </section>
+                <section>
+                    <b><label for = 'mood'> Mood:</label></b><br>
+                    <div class = 'select_mul'>
+                        <label class="genre-option">
+                            <input type="checkbox" name="mood" value="Energetic">
+                            <img src="energetic.jpg" alt="Energetic">
+                            <span>Energetic</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="mood" value="Chill & Relaxed">
+                            <img src="chill.jpg" alt="Chill & Relaxed">
+                            <span>Chill & Relaxed</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="mood" value="Sad & Emotional">
+                            <img src="sad.jpg" alt="Sad & Emotional">
+                            <span>Sad & Emotional</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="mood" value="Uplifting/Happy">
+                            <img src="happy.jpg" alt="Uplifting/ Happy">
+                            <span>Uplifting/Happy</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="mood" value="Aggressive">
+                            <img src="aggresive.jpg" alt="Aggressive">
+                            <span>Aggressive</span>
+                        </label>
+                        <label class="genre-option">
+                            <input type="checkbox" name="mood" value="Romantic">
+                            <img src="romantic.jpg" alt="Romantic">
+                            <span>Romantic</span>
+                        </label>
+                    </div>
+                    </section>
+                <section>
+                    <b><label for = 'prompt'>Add your prompt or name the artist/song you liked</label></b><br>
+                    <textarea class="box" rows="4" cols="50"></textarea>
+                </section>
+                <input type="submit" value="Recommend">
+                </form>
+                <section id = 'song'>
+                    <h3>Your history:</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th> Your track</th>
+                                <th class = 'big-screen'> Song description</th>
+                                <th class = 'big-screen'> Delete </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr v-for="(song, index) in songs" :key="index">
+                                <td><audio :src="song.previewUrl" controls></audio><br> Artist: {{ song.artist }}<br> Title: {{ song.title }}</td>
+                                <input @click="deleteSong(index)" type="submit" value="Delete" class = 'small-screen'></td>
+                                <td class = 'big-screen'> {{ song.description }}</td>
+                                <td class = 'big-screen' @click="deleteSong(index)"><input type="submit" value="Delete"></td>
+                            </tr> 
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+
+            <section id = 'classifier' class = 'generator'>
+                <h3>VibeMatch with BAIngerX</h3>
+                <form @submit.prevent="recommendVibe">
+                <div class = 'one-line' id = 'inline'>
+                <section>
+                    <p>Which genre you would like <br> to match vibes:</p>
+                    <div id = 'classify'> 
+                        <label>
+                          <input type="radio" name = 'vibe_genre' value="HipHop/rap">
+                          <span>Hip hop/rap</span>
+                        </label>
+                        <label>
+                            <input type="radio" name = 'vibe_genre' value="Ambient">
+                            <span>Ambient</span>
+                        </label>
+                        <label>
+                            <input type="radio" name = 'vibe_genre' value="Pop">
+                            <span>Pop</span>
+                        </label>
+                        <label>
+                            <input type="radio" name = 'vibe_genre' value="Jazz/blues/country">
+                            <span>Jazz/ blues/country</span>
+                        </label>
+                        <label>
+                            <input type="radio" name = 'vibe_genre' value="Rock">
+                            <span>Rock</span>
+                        </label>
+                        <label>
+                            <input type="radio" name = 'vibe_genre' value="Other">
+                            <span>Other</span>
+                        </label>
+                    </div> 
+                </section>
+                <section id = 'file'>
+                    <label class = 'file' for = 'file'>
+                        <p>Add your photo here</p>
+                        <input type="file" id = 'photo' accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,.tiff,.tif" >
+                    </label>
+                    <input type="submit" value="Find out" id = 'find-out'>
+                </section>
+                </form>
+                <section id = 'output'>
+                    <p> Output:</p>
+                    <div id = 'output-box'>
+                        <p> Song: {{vibe_song.title}} <br> Artist: {{vibe_song.artist}} <br> {{vibe_song.description}}</p>
+                    </div>
+                </section>
+                </div>
+            </section>
+            <section id = 'contact' class = 'generator'>
+                <h2>Contact us</h2>
+                <a href="https://www.facebook.com" target="_blank" ><i class="fab fa-facebook"></i></a> 
+                <a href="https://www.instagram.com" target="_blank"> <i class="fab fa-instagram"></i></a>    
+                <a href="https://www.twitter.com" target="_blank"> <i class="fab fa-x-twitter"></i></a>
+
+            </section>
+        
+            <script>
+                const { createApp } = Vue;
+                const OpenAI_API_Key = `sk-proj-...`
+                createApp({
+                    data() {
+                        return {
+                        songs: [],
+                        vibe_song: []
+                        };
+                    },
+                    methods: {
+                        deleteSong(index) {
+                            this.songs.splice(index, 1);
+                        },
+                        async recommendSongs(){
+                            const purpose = document.querySelector('select[name = "purpose"]').value;
+                            const genres = Array.from(document.querySelectorAll('input[name = "genre"]:checked')).map(el => el.value);
+                            const tempos = Array.from(document.querySelectorAll('input[name = "tempo"]:checked')).map(el => el.value);
+                            const mood = Array.from(document.querySelectorAll('input[name = "mood"]:checked')).map(el => el.value);
+                            const prompt = document.querySelector('textarea').value;
+
+                            const request = `
+                                You are a music recommendation AI.
+                                Recommend 5 songs based on:
+                                - Genres: ${genres.join(', ')}
+                                - Tempos: ${tempos.join(', ')}
+                                - Purpose: ${purpose}
+                                - Mood of music: ${mood.join(', ')}
+                                - Users input: "${prompt}""
+
+                                Return the result as a JSON array in this format:
+                                [
+                                {
+                                    "title": "Song Title",
+                                    "artist": "Artist Name",
+                                    "description": "2-3 sentences about why this song matches parameters.",
+                                    "previewUrl": "spotifyPreviewUrl"
+                                },
+                                ...
+                                ]
+                                `;
+                                console.log("Sending to GPT:", {
+                                    key: OpenAI_API_Key,
+                                    prompt: request
+                                });
+                            try {
+                                const response = await fetch("https://api.openai.com/v1/chat/completions",{
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "Authorization": `Bearer ${OpenAI_API_Key}`
+                                },
+                                body: JSON.stringify({
+                                model: "gpt-4o",
+                                messages: [
+                                { role: "system", content: "You are a music recommendation assistant." },
+                                { role: "user", content: request }
+                                ],
+                                temperature: 0.8
+                            })
+                                });
+                                const data = await response.json();
+                                let rawText = data.choices[0].message.content.trim();
+
+                                const match = rawText.match(/\[\s*{[\s\S]*?}\s*\]/);
+
+                                const songs = JSON.parse(match[0]);
+
+                                songs.forEach(song => {
+                                this.songs.push({
+                                    description: ` ${song.description}`,
+                                    song_url: ` ${song.previewUrl}`,
+                                    title: ` ${song.title}`,
+                                    artist: ` ${song.artist}`
+                                });
+                                });
+                            }catch (err) {
+                            console.error("OpenAI error:", err);
+                            alert("Failed to get recommendations.");
+                        }
+                        },
+                        async recommendVibe(){
+                            const vibe_genre = document.querySelector('input[name = "vibe_genre"]:checked').value;
+                            const photo = document.getElementById('photo');
+                            const vibe_request = `
+                            You are recommendation assistant, who match genre and vibe from photo with music.
+                            You have to recommend 1 song based on:
+                            - Genre: "${vibe_genre}"
+                            - Photo: (see bellow)
+                            Return the result as a JSON array in this format:
+                                [
+                                {
+                                    "title": "Song Title",
+                                    "artist": "Artist Name",
+                                    "description": "2-3 sentences about why this song matches parameters.",
+                                    "previewUrl": "spotifyPreviewUrl"
+                                }`
+
+                            const file = photo.files[0];
+
+                            const reader = new FileReader();
+                            reader.onload = async () => {
+                            const base64Data = reader.result; // already a data:image/... string
+
+                            const messages = [
+                                {
+                                    role: "user",
+                                    content: [
+                                    { type: "text", text: vibe_request },
+                                    { type: "image_url", image_url: { url: base64Data } }
+                                    ]
+                                }
+                                ];
+
+                            const vibe_response = await fetch("https://api.openai.com/v1/chat/completions", {
+                                method: "POST",
+                                headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${OpenAI_API_Key}`
+                                },
+                                body: JSON.stringify({
+                                model: "gpt-4o",
+                                messages,
+                                temperature: 0.9
+                                })
+                            });
+                            const data = await vibe_response.json();
+                            let rawText = data.choices[0].message.content.trim();
+
+                            const match = rawText.match(/\[\s*{[\s\S]*?}\s*\]/);
+
+                            const song = JSON.parse(match[0])[0];
+
+                            
+                            this.vibe_song.push({
+                                description: ` ${song.description}`,
+                                song_url: ` ${song.previewUrl}`,
+                                title: ` ${song.title}`,
+                                artist: ` ${song.artist}`
+                            });
+                            
+
+                            
+                        }
+
+                    
+                    }
+                    }}).mount('body');
+                </script>
+    </body>
+
+    <footer>
+        <p> &copy; 2025 - Olha Rybak - k12340313 - Project for Introduction to Full Stack Web Development</p>
+    </footer>
+</html>
